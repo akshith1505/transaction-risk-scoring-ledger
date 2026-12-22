@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Model Evaluation - Transaction Risk Ledger</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Transaction Risk Scoring Ledger</h1>
+        <p>Model Evaluation Dashboard</p>
+    </div>
+
+    <div class="card">
+        <h2>Confusion Matrix</h2>
+
+        <table>
+            <tr>
+                <th>Actual / Predicted</th>
+                <th>Normal (0)</th>
+                <th>Fraud (1)</th>
+            </tr>
+
+            <tr>
+                <th>Normal (0)</th>
+                <td>{{ metrics.tn }} (True Negative)</td>
+                <td>{{ metrics.fp }} (False Positive)</td>
+            </tr>
+
+            <tr>
+                <th>Fraud (1)</th>
+                <td>{{ metrics.fn }} (False Negative)</td>
+                <td>{{ metrics.tp }} (True Positive)</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Model Performance</h2>
+
+        <div class="metrics-grid">
+
+            <div class="metric">
+                <h3>Precision</h3>
+                <p>{{ "%.2f"|format(metrics.precision) }}%</p>
+            </div>
+
+            <div class="metric">
+                <h3>Recall</h3>
+                <p>{{ "%.2f"|format(metrics.recall) }}%</p>
+            </div>
+
+            <div class="metric">
+                <h3>F1 Score</h3>
+                <p>{{ "%.2f"|format(metrics.f1) }}%</p>
+            </div>
+
+            <div class="metric">
+                <h3>False Positive Rate</h3>
+                <p>{{ "%.5f"|format(metrics.fpr) }}%</p>
+            </div>
+
+            <div class="metric">
+                <h3>PR-AUC</h3>
+                <p>{{ "%.5f"|format(metrics.pr_auc) }}</p>
+            </div>
+
+            <div class="metric">
+                <h3>Total Transactions</h3>
+                <p>{{ metrics.total }}</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <a href="/">← Back to Transaction Dashboard</a>
+    </div>
+<div class="navigation-buttons">
+    <a href="/results" class="nav-button">
+        ← Back to Results
+    </a>
+
+    <a href="/" class="nav-button">
+        Back to Dashboard
+    </a>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+timestamp,amount,transaction_type,model_probability,rule_score,hybrid_score,risk_level,decision,triggered_rules
+2026-12-22T10:34:20,150000000.0,TRANSFER,0.00023,50,0.52,MEDIUM,REVIEW,High transaction amount; Destination balance mismatch
+2026-12-22T10:34:46,200000.0,CASH_IN,4.4e-05,30,0.3,MEDIUM,REVIEW,Destination balance mismatch
+2026-12-22T10:43:08,15000000.0,TRANSFER,0.000985,50,0.6,MEDIUM,REVIEW,High transaction amount; Destination balance mismatch
+2026-12-22T10:48:53,1500000.0,TRANSFER,1.1e-05,50,0.5,MEDIUM,REVIEW,High transaction amount; Destination balance mismatch
+2026-12-22T10:54:51,1500000.0,TRANSFER,4.3e-05,50,0.5,MEDIUM,REVIEW,High transaction amount; Destination balance mismatch
+2026-12-22T10:55:45,22.0,TRANSFER,0.002573,30,0.55,MEDIUM,REVIEW,Destination balance mismatch
+2026-12-22T11:09:02,1500000.0,CASH_IN,5.6e-05,50,0.51,MEDIUM,REVIEW,High transaction amount; Destination balance mismatch
+2026-12-22T11:21:21,1500000.0,CASH_IN,1.4e-05,50,0.5,MEDIUM,REVIEW,High transaction amount; Destination balance mismatch
+2026-12-22T11:23:07,1500000.0,CASH_IN,1.4e-05,50,0.5,MEDIUM,REVIEW,High transaction amount; Destination balance mismatch
+2026-12-22T11:25:05,1500000.0,CASH_IN,1.4e-05,50,0.5,MEDIUM,REVIEW,High transaction amount; Destination balance mismatch

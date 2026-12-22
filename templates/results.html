@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transaction Risk Results</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Transaction Risk Scoring Ledger</h1>
+        <p>Transaction Assessment and History</p>
+    </div>
+
+    <!-- TRANSACTION DETAILS -->
+    <div class="card">
+        <h2>Transaction Details</h2>
+
+        {% if transaction %}
+        <div class="metrics-grid">
+
+            <div class="metric">
+                <h3>Transaction Amount</h3>
+                <p>{{ "%.2f"|format(transaction.amount) }}</p>
+            </div>
+
+            <div class="metric">
+                <h3>Transaction Type</h3>
+                <p>{{ transaction.transaction_type }}</p>
+            </div>
+
+            <div class="metric">
+                <h3>Old Sender Balance</h3>
+                <p>{{ "%.2f"|format(transaction.oldbalanceOrg) }}</p>
+            </div>
+
+            <div class="metric">
+                <h3>New Sender Balance</h3>
+                <p>{{ "%.2f"|format(transaction.newbalanceOrig) }}</p>
+            </div>
+
+            <div class="metric">
+                <h3>Old Receiver Balance</h3>
+                <p>{{ "%.2f"|format(transaction.oldbalanceDest) }}</p>
+            </div>
+
+            <div class="metric">
+                <h3>New Receiver Balance</h3>
+                <p>{{ "%.2f"|format(transaction.newbalanceDest) }}</p>
+            </div>
+
+            <div class="metric">
+                <h3>Transaction Frequency</h3>
+                <p>{{ transaction.transaction_frequency }}</p>
+            </div>
+
+            <div class="metric">
+                <h3>Transaction Velocity</h3>
+                <p>{{ transaction.transaction_velocity }}</p>
+            </div>
+
+            <div class="metric">
+                <h3>Amount Deviation</h3>
+                <p>{{ transaction.amount_deviation }}</p>
+            </div>
+
+        </div>
+        {% else %}
+            <p>Transaction details unavailable.</p>
+        {% endif %}
+    </div>
+
+
+    <!-- RISK ASSESSMENT -->
+    <div class="card">
+        <h2>Risk Assessment Result</h2>
+
+        <div class="metrics-grid">
+
+            <div class="metric">
+                <h3>Model Probability</h3>
+                <p>{{ "%.2f"|format(result.model_probability * 100) }}%</p>
+            </div>
+
+            <div class="metric">
+                <h3>Rule Score</h3>
+                <p>{{ result.rule_score }}</p>
+            </div>
+
+            <div class="metric">
+                <h3>Hybrid Score</h3>
+                <p>{{ result.hybrid_score }}</p>
+            </div>
+
+        </div>
+
+        <p>Risk Level: <strong>{{ result.risk_level }}</strong></p>
+        <p>Decision: <strong>{{ result.decision }}</strong></p>
+
+        <h3>Triggered Rules</h3>
+
+        {% if result.triggered_rules %}
+            <ul>
+                {% for rule in result.triggered_rules %}
+                    <li>{{ rule }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No deterministic rules triggered.</p>
+        {% endif %}
+    </div>
+
+
+    <!-- TRANSACTION HISTORY -->
+    <div class="card">
+        <h2>Transaction History</h2>
+
+        {% if history %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Amount</th>
+                    <th>Type</th>
+                    <th>Model Probability</th>
+                    <th>Hybrid Score</th>
+                    <th>Risk Level</th>
+                    <th>Decision</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in history %}
+                <tr>
+                    <td>{{ item.time }}</td>
+                    <td>{{ "%.2f"|format(item.amount) }}</td>
+                    <td>{{ item.transaction_type }}</td>
+                    <td>{{ "%.2f"|format(item.model_probability * 100) }}%</td>
+                    <td>{{ item.hybrid_score }}</td>
+                    <td>{{ item.risk_level }}</td>
+                    <td>{{ item.decision }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>No transactions available.</p>
+        {% endif %}
+    </div>
+
+
+    <!-- NAVIGATION -->
+    <div class="card">
+        <h2>Project Navigation</h2>
+
+        <div class="navigation-buttons">
+
+            <a href="/audit" class="nav-button">
+                View Audit Ledger
+            </a>
+
+            <a href="/evaluate" class="nav-button">
+                View Model Evaluation
+            </a>
+
+        </div>
+
+        <p><a href="/">← Return to Dashboard</a></p>
+    </div>
+
+</div>
+
+</body>
+</html>

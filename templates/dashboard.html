@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transaction Risk Scoring Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Transaction Risk Scoring Ledger</h1>
+        <p>Hybrid Rule-Based and XGBoost Fraud Detection</p>
+    </div>
+
+    <div class="card">
+        <h2>Enter Transaction Details</h2>
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Transaction Amount:</label>
+                    <input type="number" step="any" name="amount"
+                           value="{{ form_values.get('amount', '') }}" required>
+                </div>
+
+                <div>
+                    <label>Transaction Type:</label>
+                    <select name="transaction_type" required>
+                        {% for t in ['CASH_IN', 'CASH_OUT', 'DEBIT', 'PAYMENT', 'TRANSFER'] %}
+                        <option value="{{ t }}"
+                            {% if form_values.get('transaction_type', 'CASH_IN') == t %}selected{% endif %}>
+                            {{ t }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>Old Sender Balance:</label>
+                    <input type="number" step="any" name="oldbalanceOrg"
+                           value="{{ form_values.get('oldbalanceOrg', '') }}" required>
+                </div>
+
+                <div>
+                    <label>New Sender Balance:</label>
+                    <input type="number" step="any" name="newbalanceOrig"
+                           value="{{ form_values.get('newbalanceOrig', '') }}" required>
+                </div>
+
+                <div>
+                    <label>Old Receiver Balance:</label>
+                    <input type="number" step="any" name="oldbalanceDest"
+                           value="{{ form_values.get('oldbalanceDest', '') }}" required>
+                </div>
+
+                <div>
+                    <label>New Receiver Balance:</label>
+                    <input type="number" step="any" name="newbalanceDest"
+                           value="{{ form_values.get('newbalanceDest', '') }}" required>
+                </div>
+
+                <div>
+                    <label>Transaction Frequency:</label>
+                    <input type="number" min="0" name="transaction_frequency"
+                           value="{{ form_values.get('transaction_frequency', '') }}" required>
+                </div>
+
+                <div>
+                    <label>Transaction Velocity:</label>
+                    <input type="number" min="0" name="transaction_velocity"
+                           value="{{ form_values.get('transaction_velocity', '') }}" required>
+                </div>
+
+                <div>
+                    <label>Amount Deviation:</label>
+                    <input type="number" step="any" name="amount_deviation"
+                           value="{{ form_values.get('amount_deviation', '') }}" required>
+                </div>
+
+            </div>
+
+            <div class="navigation-buttons">
+
+                <button type="submit" name="action" value="score">
+                    Score Transaction
+                </button>
+
+                <button type="submit" name="action" value="reset"
+                        formnovalidate>
+                    Reset
+                </button>
+
+            </div>
+
+        </form>
+
+        {% if error %}
+            <p class="high">{{ error }}</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

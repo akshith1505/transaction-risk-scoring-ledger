@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audit Ledger - Transaction Risk Scoring</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Transaction Risk Scoring Ledger</h1>
+        <p>Transaction Audit History</p>
+    </div>
+
+    <div class="card">
+        <h2>Audit Records</h2>
+
+        {% if records %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Amount</th>
+                    <th>Type</th>
+                    <th>Model Probability</th>
+                    <th>Rule Score</th>
+                    <th>Hybrid Score</th>
+                    <th>Risk Level</th>
+                    <th>Decision</th>
+                    <th>Triggered Rules</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in records %}
+                <tr>
+                    <td>{{ item.timestamp }}</td>
+                    <td>{{ "%.2f"|format(item.amount|float) }}</td>
+                    <td>{{ item.transaction_type }}</td>
+                    <td>{{ "%.2f"|format(item.model_probability|float * 100) }}%</td>
+                    <td>{{ item.rule_score }}</td>
+                    <td>{{ item.hybrid_score }}</td>
+                    <td>{{ item.risk_level }}</td>
+                    <td>{{ item.decision }}</td>
+                    <td>{{ item.triggered_rules or "None" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <p>No audit records available yet.</p>
+
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <a href="/">← Back to Transaction Dashboard</a>
+    </div>
+<div class="navigation-buttons">
+    <a href="/results" class="nav-button">
+        ← Back to Results
+    </a>
+
+    <a href="/" class="nav-button">
+        Back to Dashboard
+    </a>
+</div>
+</div>
+
+</body>
+</html>
